@@ -6,115 +6,130 @@
 <title>ECF 2026 Prediction: Knicks vs Cavaliers</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f3; color: #1a1a1a; min-height: 100vh; padding: 2rem 1rem; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #10150f; color: #e9eddf; min-height: 100vh; padding: 2rem 1rem; }
   .container { max-width: 820px; margin: 0 auto; }
   h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
-  .subtitle { font-size: 14px; color: #666; margin-bottom: 2rem; }
-  .section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #888; margin-bottom: 12px; }
+  .subtitle { font-size: 14px; color: #b5bea9; margin-bottom: 2rem; }
+  .section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #a2b091; margin-bottom: 12px; }
 
-  .matchup-header { background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .matchup-header { background: #1b2318; border: 1px solid #35422c; border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .team-block { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 140px; }
   .team-logo { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; }
   .team-name { font-size: 16px; font-weight: 600; }
-  .team-seed { font-size: 12px; color: #888; }
+  .team-seed { font-size: 12px; color: #a2b091; }
   .team-note { font-size: 12px; font-weight: 500; }
   .vs-block { flex: 1; text-align: center; }
-  .vs-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #999; margin-bottom: 6px; }
-  .prob-bar-wrap { height: 8px; border-radius: 4px; overflow: hidden; display: flex; background: #f0f0f0; margin: 10px 0 6px; }
-  .prob-nyk { background: #1d5fa8; }
-  .prob-cle { background: #8B1919; }
+  .vs-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #a2b091; margin-bottom: 6px; }
+  .prob-bar-wrap { height: 8px; border-radius: 4px; overflow: hidden; display: flex; background: #222c1b; margin: 10px 0 6px; }
+  .prob-nyk { background: #8ab4d6; }
+  .prob-cle { background: #e79b85; }
   .prob-labels { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; }
 
-  .tabs { display: flex; gap: 4px; border-bottom: 1px solid #e5e5e5; margin-bottom: 1.5rem; }
-  .tab { padding: 10px 18px; font-size: 13px; font-weight: 500; color: #888; cursor: pointer; border: none; background: none; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.15s; }
-  .tab.active { color: #1a1a1a; border-bottom-color: #1a1a1a; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid #35422c; margin-bottom: 1.5rem; }
+  .tab { padding: 10px 18px; font-size: 13px; font-weight: 500; color: #a2b091; cursor: pointer; border: none; background: none; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.15s; }
+  .tab.active { color: #e9eddf; border-bottom-color: #e9eddf; }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
 
   .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
-  .metric { background: #f5f5f3; border-radius: 10px; padding: 14px; text-align: center; }
-  .metric-label { font-size: 12px; color: #888; margin-bottom: 6px; }
+  .metric { background: #10150f; border-radius: 10px; padding: 14px; text-align: center; }
+  .metric-label { font-size: 12px; color: #a2b091; margin-bottom: 6px; }
   .metric-val { font-size: 24px; font-weight: 600; }
-  .metric-sub { font-size: 11px; color: #aaa; margin-top: 3px; }
+  .metric-sub { font-size: 11px; color: #a2b091; margin-top: 3px; }
 
   .games-list { display: flex; flex-direction: column; gap: 8px; }
-  .game-row { background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+  .game-row { background: #1b2318; border: 1px solid #35422c; border-radius: 10px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
   .game-label { min-width: 80px; }
   .game-num { font-size: 13px; font-weight: 600; }
-  .game-date { font-size: 11px; color: #999; margin-top: 2px; }
+  .game-date { font-size: 11px; color: #a2b091; margin-top: 2px; }
   .score-block { display: flex; align-items: center; gap: 10px; flex: 1; }
   .score-team { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .score-abbr { font-size: 11px; font-weight: 600; }
   .score-pts { font-size: 22px; font-weight: 700; }
-  .score-pts.win { color: #1a1a1a; }
-  .score-pts.loss { color: #ccc; }
-  .score-sep { font-size: 16px; color: #ddd; }
-  .win-badge { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; background: #e8f5e9; color: #2e7d32; }
-  .game-loc { font-size: 11px; color: #aaa; min-width: 42px; text-align: right; }
+  .score-pts.win { color: #e9eddf; }
+  .score-pts.loss { color: #45523a; }
+  .score-sep { font-size: 16px; color: #45523a; }
+  .win-badge { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; background: #27351e; color: #b4d791; }
+  .game-loc { font-size: 11px; color: #a2b091; min-width: 42px; text-align: right; }
 
   .players-section { margin-bottom: 1.5rem; }
-  .team-header { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; padding-bottom: 10px; border-bottom: 1px solid #e5e5e5; margin-bottom: 14px; }
+  .team-header { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; padding-bottom: 10px; border-bottom: 1px solid #35422c; margin-bottom: 14px; }
   .players-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-  .player-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 14px; }
+  .player-card { background: #1b2318; border: 1px solid #35422c; border-radius: 12px; padding: 14px; }
   .player-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
   .player-avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
   .player-name { font-size: 13px; font-weight: 600; }
-  .player-pos { font-size: 11px; color: #999; margin-top: 2px; }
-  .stat-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+  .player-pos { font-size: 11px; color: #a2b091; margin-top: 2px; }
+  .stat-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #222c1b; font-size: 13px; }
   .stat-row:last-child { border-bottom: none; }
-  .stat-label { color: #888; }
+  .stat-label { color: #a2b091; }
   .stat-val { font-weight: 600; }
 
   .series-dots { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
   .dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
-  .dot-nyk { background: #1d5fa8; color: #fff; }
-  .dot-cle { background: #8B1919; color: #fff; }
+  .dot-nyk { background: #8ab4d6; color: #1b2318; }
+  .dot-cle { background: #e79b85; color: #1b2318; }
   .series-score { display: flex; align-items: baseline; gap: 16px; margin: 12px 0; }
   .series-score-team { text-align: center; }
   .series-score-name { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
   .series-score-wins { font-size: 36px; font-weight: 700; }
-  .series-sep { font-size: 20px; color: #ccc; align-self: center; }
-  .series-result { font-size: 14px; font-weight: 600; margin-top: 12px; padding: 12px; background: #e8f0fb; border-radius: 10px; color: #1d5fa8; }
+  .series-sep { font-size: 20px; color: #45523a; align-self: center; }
+  .series-result { font-size: 14px; font-weight: 600; margin-top: 12px; padding: 12px; background: #24303a; border-radius: 10px; color: #8ab4d6; }
 
   .factors { display: flex; flex-direction: column; gap: 10px; }
-  .factor { display: flex; gap: 12px; padding: 14px; background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; }
+  .factor { display: flex; gap: 12px; padding: 14px; background: #1b2318; border: 1px solid #35422c; border-radius: 10px; }
   .factor-icon { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
   .factor-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-  .factor-desc { font-size: 12px; color: #666; line-height: 1.5; }
+  .factor-desc { font-size: 12px; color: #b5bea9; line-height: 1.5; }
 
-  .note { font-size: 12px; color: #999; padding: 10px 14px; background: #f5f5f3; border-radius: 8px; margin-top: 1rem; line-height: 1.5; }
-  .footer { text-align: center; font-size: 11px; color: #bbb; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e5e5e5; }
+  .note { font-size: 12px; color: #a2b091; padding: 10px 14px; background: #10150f; border-radius: 8px; margin-top: 1rem; line-height: 1.5; }
+  .footer { text-align: center; font-size: 11px; color: #a2b091; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #35422c; }
 </style>
-</head>
-<body>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* Portfolio-wide dark editorial design. Existing analysis logic is retained. */
+:root{color-scheme:dark;--dt-bg:#10140f;--dt-panel:#1a2117;--dt-line:#35402d;--dt-text:#eef0e5;--dt-muted:#a6b29b;--dt-head:'Space Grotesk',sans-serif}
+body{background:var(--dt-bg);color:var(--dt-text);-webkit-font-smoothing:antialiased}::selection{background:#79513a;color:#fff}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--dt-accent);outline-offset:4px}button,input,select{accent-color:var(--dt-accent)}
+.dt-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1440px;margin:auto;padding:24px 40px;border-bottom:1px solid var(--dt-line);font:11px 'DM Sans',sans-serif;color:var(--dt-muted)}.dt-nav a{color:var(--dt-text);text-decoration:none}.dt-brand{display:flex;align-items:center;gap:12px;font:500 16px var(--dt-head);letter-spacing:-.5px}.dt-brand b{background:var(--dt-accent);color:#151b12;display:grid;place-items:center;width:34px;height:35px;font:500 23px var(--dt-head);letter-spacing:-3px}.dt-nav .dt-back{font-size:11px;color:var(--dt-muted)}.dt-nav .dt-back:hover{color:var(--dt-accent)}
+.dt-editorial{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;max-width:1360px;margin:0 auto;padding:48px 40px 45px;border-bottom:1px solid var(--dt-line)}.dt-overline{font:9px 'DM Sans',sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--dt-accent);margin:0 0 24px}.dt-overline:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--dt-accent);margin-right:10px}.dt-editorial h1,.dt-editorial h2{font:500 clamp(44px,5.7vw,81px)/1.04 var(--dt-head);letter-spacing:-.06em;text-transform:none;color:var(--dt-text);margin:0 0 24px;border:0;padding:0}.dt-editorial h1 em,.dt-editorial h2 em{font-family:Georgia,serif;font-weight:400;color:var(--dt-accent)}.dt-editorial .dt-deck{font:13px/1.9 'DM Sans',sans-serif;color:var(--dt-muted);max-width:470px;margin:0}.dt-art{position:relative;border-left:1px solid var(--dt-line);height:300px;min-width:0}.dt-art svg{width:100%;height:100%;display:block}.dt-art-label{position:absolute;top:0;left:20px;font:8px 'DM Sans',sans-serif;letter-spacing:1.3px;color:var(--dt-muted)}.dt-art-foot{position:absolute;bottom:0;left:20px;font:8px 'DM Sans',sans-serif;letter-spacing:1.3px;color:var(--dt-accent)}
+.dt-footer{border-top:1px solid var(--dt-line);padding:25px 40px;display:flex;justify-content:space-between;gap:20px;color:var(--dt-muted);font:10px 'DM Sans',sans-serif;max-width:1440px;margin:40px auto 0}.dt-footer a{color:var(--dt-accent)}
+@media(max-width:760px){.dt-nav{padding:20px;gap:15px}.dt-nav .dt-project-label{display:none}.dt-brand{font-size:14px}.dt-editorial{grid-template-columns:1fr;padding:32px 22px;gap:24px}.dt-editorial h1,.dt-editorial h2{font-size:clamp(38px,10vw,65px)}.dt-art{height:220px;border-left:0;border-top:1px solid var(--dt-line);padding-top:12px}.dt-art-label{left:0;top:12px;font-size:7px}.dt-art-foot{left:0;font-size:7px}.dt-footer{padding:22px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+:root{--dt-accent:#e6b185}
+ body{padding:0;background:#141710;color:#eef0e2;font-family:'DM Sans',sans-serif}.container{max-width:1150px;padding:35px 30px 70px}.container>h1{font:500 34px var(--dt-head);letter-spacing:-1px}.subtitle{color:#aeb9a0}.matchup-header{border-radius:0;padding:30px;background:#1c2417;border-color:#38472e}.team-logo{border-radius:0;font:500 27px var(--dt-head)}.team-name{font-family:var(--dt-head)}.metric,.game-card,.player-card,.series-card{border-radius:0;border-color:#35432a;background:#1c2417}.metric-val{font:400 40px var(--dt-head);letter-spacing:-1.8px}.tabs{border-color:#38472e}.tab{color:#aebb9f}.tab.active{color:var(--dt-accent);border-color:var(--dt-accent)}.dt-art{height:240px}.dt-editorial{padding-block:30px}.dt-editorial h1{font-size:clamp(40px,5vw,70px)}@media(max-width:760px){.container{padding:25px 20px}.matchup-header{gap:16px;padding:20px}.summary-grid{grid-template-columns:1fr}.tabs{flex-wrap:wrap}.team-name{font-size:13px}.container>h1{font-size:28px}}
+</style>
+<style>@media(max-width:760px){.matchup-header{display:grid;grid-template-columns:1fr;justify-items:center}.team-block{min-width:0;width:100%}.vs-block{width:100%;min-width:0}.prob-bar-wrap{width:100%}}</style></head>
+<body><div class="dt-nav"><a class="dt-brand" href="/index.html"><b>dt</b> Daiki Takizawa.</a><span class="dt-project-label">BASKETBALL · PREDICTIVE MODELING</span><a class="dt-back" href="/index.html#projects">← All projects</a></div><div class="dt-editorial"><div><p class="dt-overline">Basketball · Predictive modeling</p><h1>Beyond the box score.<br><em>Inside the matchup.</em></h1><p class="dt-deck">NBA Prediction Model · Explore the analysis and interactive tools below.</p></div><div class="dt-art"><span class="dt-art-label">FIG. 01 / AN INDEPENDENT PERSPECTIVE</span><svg viewBox="0 0 500 300" aria-hidden="true" fill="none" style="color:#e6b185"><g transform="translate(80 30) rotate(-9 170 120)" stroke="currentColor" opacity=".65"><rect width="345" height="235"/><path d="M172 0V235"/><circle cx="172" cy="117" r="36"/><path d="M0 76H80V160H0M345 76H265V160H345"/><circle cx="80" cy="118" r="42"/><circle cx="265" cy="118" r="42"/><path d="M0 12C195 12 195 223 0 223M345 12C150 12 150 223 345 223"/></g></svg><span class="dt-art-foot">DAIKI TAKIZAWA · RESEARCH & ANALYTICS</span></div></div>
 <div class="container">
   <h1>ECF 2026 · Prediction Model</h1>
   <p class="subtitle">New York Knicks vs Cleveland Cavaliers · Eastern Conference Finals</p>
 
   <div class="matchup-header">
     <div class="team-block">
-      <div class="team-logo" style="background:#dbeafe;color:#1e3a8a;">NYK</div>
+      <div class="team-logo" style="background:#202d39;color:#a9cce9;">NYK</div>
       <div class="team-name">New York Knicks</div>
       <div class="team-seed">3rd seed · East</div>
-      <div class="team-note" style="color:#1d5fa8;">Home court advantage</div>
+      <div class="team-note" style="color:#8ab4d6;">Home court advantage</div>
     </div>
     <div class="vs-block">
       <div class="vs-label">Eastern Conference Finals</div>
-      <div style="font-size:11px;color:#bbb;margin-bottom:8px;">Best of 7 · Game 1 on May 19</div>
+      <div style="font-size:11px;color:#a2b091;margin-bottom:8px;">Best of 7 · Game 1 on May 19</div>
       <div class="prob-bar-wrap">
         <div class="prob-nyk" style="width:70.8%;"></div>
         <div class="prob-cle" style="width:29.2%;"></div>
       </div>
       <div class="prob-labels">
-        <span style="color:#1d5fa8;">NYK 70.8%</span>
-        <span style="color:#8B1919;">CLE 29.2%</span>
+        <span style="color:#8ab4d6;">NYK 70.8%</span>
+        <span style="color:#e79b85;">CLE 29.2%</span>
       </div>
     </div>
     <div class="team-block">
-      <div class="team-logo" style="background:#fee2e2;color:#7f1d1d;">CLE</div>
+      <div class="team-logo" style="background:#39251e;color:#e8a28a;">CLE</div>
       <div class="team-name">Cleveland Cavaliers</div>
       <div class="team-seed">4th seed · East</div>
-      <div class="team-note" style="color:#888;">Won DET in 7 games</div>
+      <div class="team-note" style="color:#a2b091;">Won DET in 7 games</div>
     </div>
   </div>
 
@@ -137,11 +152,11 @@
 
   <div id="tab-players" class="tab-panel">
     <div class="players-section">
-      <div class="team-header" style="color:#1d5fa8;">New York Knicks · Projected starters</div>
+      <div class="team-header" style="color:#8ab4d6;">New York Knicks · Projected starters</div>
       <div class="players-grid" id="nyk-players"></div>
     </div>
     <div class="players-section">
-      <div class="team-header" style="color:#8B1919;">Cleveland Cavaliers · Projected starters</div>
+      <div class="team-header" style="color:#e79b85;">Cleveland Cavaliers · Projected starters</div>
       <div class="players-grid" id="cle-players"></div>
     </div>
     <p class="note">Projections based on each player's 2026 playoff averages, adjusted for opponent defensive rating and playoff usage trends.</p>
@@ -152,13 +167,13 @@
     <div class="series-dots" id="series-dots"></div>
     <div class="series-score">
       <div class="series-score-team">
-        <div class="series-score-name" style="color:#1d5fa8;">Knicks</div>
-        <div class="series-score-wins" style="color:#1d5fa8;" id="nyk-wins">4</div>
+        <div class="series-score-name" style="color:#8ab4d6;">Knicks</div>
+        <div class="series-score-wins" style="color:#8ab4d6;" id="nyk-wins">4</div>
       </div>
       <div class="series-sep">–</div>
       <div class="series-score-team">
-        <div class="series-score-name" style="color:#8B1919;">Cavaliers</div>
-        <div class="series-score-wins" style="color:#8B1919;" id="cle-wins">2</div>
+        <div class="series-score-name" style="color:#e79b85;">Cavaliers</div>
+        <div class="series-score-wins" style="color:#e79b85;" id="cle-wins">2</div>
       </div>
     </div>
     <div class="series-result">Predicted winner: New York Knicks in 6 games → advance to NBA Finals</div>
@@ -215,9 +230,9 @@ games.forEach(g => {
   gl.innerHTML += `<div class="game-row">
     <div class="game-label"><div class="game-num">${g.num}</div><div class="game-date">${g.date}</div></div>
     <div class="score-block">
-      <div class="score-team"><span class="score-abbr" style="color:#1d5fa8;">NYK</span><span class="score-pts ${nykW?'win':'loss'}">${g.nyk}</span></div>
+      <div class="score-team"><span class="score-abbr" style="color:#8ab4d6;">NYK</span><span class="score-pts ${nykW?'win':'loss'}">${g.nyk}</span></div>
       <span class="score-sep">—</span>
-      <div class="score-team"><span class="score-abbr" style="color:#8B1919;">CLE</span><span class="score-pts ${!nykW?'win':'loss'}">${g.cle}</span></div>
+      <div class="score-team"><span class="score-abbr" style="color:#e79b85;">CLE</span><span class="score-pts ${!nykW?'win':'loss'}">${g.cle}</span></div>
     </div>
     <span class="win-badge">${g.winner} wins</span>
     <span class="game-loc">${g.loc}</span>
@@ -238,8 +253,8 @@ function renderPlayers(id, players, bg, color) {
     </div>`;
   });
 }
-renderPlayers('nyk-players', nykPlayers, '#dbeafe', '#1e3a8a');
-renderPlayers('cle-players', clePlayers, '#fee2e2', '#7f1d1d');
+renderPlayers('nyk-players', nykPlayers, '#202d39', '#a9cce9');
+renderPlayers('cle-players', clePlayers, '#39251e', '#e8a28a');
 
 const sd = document.getElementById('series-dots');
 let dotsHtml = '';
@@ -251,10 +266,10 @@ sd.innerHTML = dotsHtml;
 const fc = document.getElementById('factors');
 factors.forEach(f => {
   fc.innerHTML += `<div class="factor">
-    <div class="factor-icon" style="background:${f.positive?'#e8f5e9':'#fff8e1'};">${f.emoji}</div>
+    <div class="factor-icon" style="background:${f.positive?'#27351e':'#3b3221'};">${f.emoji}</div>
     <div><div class="factor-title">${f.title}</div><div class="factor-desc">${f.desc}</div></div>
   </div>`;
 });
 </script>
-</body>
+<div class="dt-footer"><span>Daiki Takizawa · Basketball · Predictive modeling</span><a href="/index.html#projects">Back to the portfolio ↗</a></div></body>
 </html>
